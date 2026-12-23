@@ -1,7 +1,7 @@
 # Library Rentals Demand Forecasting — Jeddah
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Vercel-1E3A8A?logo=vercel&logoColor=white)](https://library-rentals-forecasting.vercel.app)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jalsaaq/Library-Rentals-Forecasting/blob/main/library_rentals_forecasting.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jalsaaq/library-rentals-forecasting/blob/main/library_rentals_forecasting.ipynb)
 
 **Live Demo:** https://library-rentals-forecasting.vercel.app
 
@@ -76,7 +76,7 @@ All metrics below are confirmed directly from a clean top-to-bottom execution of
 ## Repository Structure
 
 ```text
-Library-Rentals-Forecasting/
+library-rentals-forecasting/
 ├── library_rentals_forecasting.ipynb        # Main EDA, feature engineering & ML notebook
 ├── jeddah_library_rentals.csv               # Hourly library rentals & weather dataset (Jeddah)
 ├── export_dashboard_data.py                 # Reproducible exporter for real EDA & 4-model artifacts
@@ -147,8 +147,8 @@ python export_dashboard_data.py
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/jalsaaq/Library-Rentals-Forecasting.git
-   cd Library-Rentals-Forecasting
+   git clone https://github.com/jalsaaq/library-rentals-forecasting.git
+   cd library-rentals-forecasting
    ```
 
 2. **Create a virtual environment and install dependencies:**
@@ -171,4 +171,4 @@ python export_dashboard_data.py
 
 ### Option 2: Google Colab
 
-Click the **Open in Colab** badge at the top of this README, upload `jeddah_library_rentals.csv` into the Colab session working directory (or clone the repo inside a Colab cell with `!git clone https://github.com/jalsaaq/Library-Rentals-Forecasting.git`), and run the cells.
+Click the **Open in Colab** badge at the top of this README, upload `jeddah_library_rentals.csv` into the Colab session working directory (or clone the repo inside a Colab cell with `!git clone https://github.com/jalsaaq/library-rentals-forecasting.git`), and run the cells.
