@@ -1,6 +1,9 @@
 # Library Rentals Demand Forecasting — Jeddah
 
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-Vercel-1E3A8A?logo=vercel&logoColor=white)](https://library-rentals-forecasting.vercel.app)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jalsaaq/Library-Rentals-Forecasting/blob/main/library_rentals_forecasting.ipynb)
+
+**Live Demo:** https://library-rentals-forecasting.vercel.app
 
 Hourly library rental demand forecasting in Jeddah, Saudi Arabia using exploratory data analysis, feature engineering, and supervised regression models (**SDA / MCIT / KAU AI & ML Program**).
 
@@ -105,6 +108,8 @@ Library-Rentals-Forecasting/
 ---
 
 ## Interactive Operations & Forecasting Dashboard
+
+- **Live Demo (Vercel):** https://library-rentals-forecasting.vercel.app
 
 The `/dashboard` directory contains a static-ready React + TypeScript + Tailwind + Recharts web application backed strictly by `jeddah_library_rentals.csv` and the 4 trained models (exported via `export_dashboard_data.py` into `dashboard/public/data/library_dashboard.json`).
 
