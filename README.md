@@ -74,16 +74,69 @@ All metrics below are confirmed directly from a clean top-to-bottom execution of
 
 ```text
 Library-Rentals-Forecasting/
-├── library_rentals_forecasting.ipynb   # Main EDA, feature engineering & ML notebook
-├── jeddah_library_rentals.csv          # Hourly library rentals & weather dataset (Jeddah)
-├── requirements.txt                    # Python dependencies
-├── .gitignore                          # Git ignore rules for Python/Jupyter
-└── README.md                           # Project documentation
+├── library_rentals_forecasting.ipynb        # Main EDA, feature engineering & ML notebook
+├── jeddah_library_rentals.csv               # Hourly library rentals & weather dataset (Jeddah)
+├── export_dashboard_data.py                 # Reproducible exporter for real EDA & 4-model artifacts
+├── docs/screenshots/                        # High-resolution dashboard screenshots
+├── dashboard/                               # Interactive Operations & Forecasting Dashboard (Vite + React + TS)
+│   ├── public/data/library_dashboard.json   # Real dataset summaries, 900-scenario RF grid & test residuals
+│   └── src/                                 # Editorial UI views (Overview, Simulator, Model Audit)
+├── requirements.txt                         # Python dependencies
+├── .gitignore                               # Git ignore rules for Python/Jupyter/Node
+└── README.md                                # Project documentation
 ```
 
 ---
 
-## How to Run Locally
+## Dashboard Preview
+
+**Overview & Branch Traffic** — Hourly demand profile across the 08:00–22:00 operating window (with morning 09:00–11:00 and evening 16:00–19:00 peaks) paired with a 7×15 Saudi-week staffing matrix across all five Jeddah branches.
+
+![Overview and Branch Traffic view showing bimodal hourly demand curve and Day by Hour staffing heatmap](docs/screenshots/overview-branch-traffic.png)
+
+**Shift & Staffing Simulator** — Interactive shift planner backed by 900 pre-evaluated Random Forest scenarios (`Downtown Central`, 18:00, Hot >35°C, weekday, 3 staff at 20 rentals/staff/hr), comparing forecast demand against shift capacity and showing cross-model agreement and feature drivers.
+
+![Shift and Staffing Simulator view comparing Random Forest hourly demand forecast against scheduled staff capacity](docs/screenshots/shift-staffing-simulator.png)
+
+**Model & Residual Audit** — Held-out test benchmark (`n = 1,274`) comparing all four regression models alongside Actual vs. Predicted scatter, residual distribution, and feature importances explaining why `Corniche Kiosk` and `Is_Peak_Hour` drive tree splits.
+
+![Model and Residual Audit view with 4-model test benchmark, Actual vs Predicted scatter, residual histogram, and feature importances](docs/screenshots/model-residual-audit.png)
+
+---
+
+## Interactive Operations & Forecasting Dashboard
+
+The `/dashboard` directory contains a static-ready React + TypeScript + Tailwind + Recharts web application backed strictly by `jeddah_library_rentals.csv` and the 4 trained models (exported via `export_dashboard_data.py` into `dashboard/public/data/library_dashboard.json`).
+
+**Three focused views:**
+- **Overview & Branch Traffic:** Branch filter pills (`All Branches` + 5 Jeddah branches), bimodal hourly demand curve (09:00–11:00 and 16:00–19:00 peaks), 7×15 Saudi-week Day × Hour staffing heatmap, seasonal/temperature-bin breakdowns, and 1-click **Export Slice (CSV / JSON)**.
+- **Shift & Staffing Simulator:** Interactive controls for Branch, Operating Hour, Temperature Bin (`Cool / Warm / Hot`), Saudi Weekend (`Fri–Sat`), Public Holiday, and Staff Capacity backed by 900 pre-evaluated scenarios from the trained Random Forest (`R² = 0.9137`, 100-tree P10–P90 spread), overflow risk indicator, cross-model consensus, and scenario drivers.
+- **Model & Residual Audit:** Held-out test benchmark table (`n = 1,274`), Actual-vs-Predicted scatter plot, residual histogram, Random Forest / Decision Tree feature importances, and highest-residual edge hours inspection.
+
+### Run the Dashboard Locally
+
+```bash
+cd dashboard
+npm install
+npm run dev
+```
+
+Then open `http://localhost:5173`. To build a static production bundle ready for **Vercel** or **GitHub Pages** (`base: './'` is preconfigured):
+
+```bash
+cd dashboard
+npm run build
+```
+
+To regenerate `dashboard/public/data/library_dashboard.json` directly from `jeddah_library_rentals.csv`:
+
+```bash
+python export_dashboard_data.py
+```
+
+---
+
+## How to Run the Notebook Locally
 
 ### Option 1: Local Jupyter Environment
 

@@ -8,6 +8,10 @@ env/
 # Jupyter Notebook
 .ipynb_checkpoints/
 
+# Dashboard (Node / Vite build artifacts)
+dashboard/node_modules/
+dashboard/dist/
+
 # OS & editor files
 .DS_Store
 Thumbs.db
